@@ -150,6 +150,86 @@ showroom(new ElectricVehicleFactory());
 - No concrete `PetrolCar`, `ElectricCar`, or other product class is written in `showroom()`.
 - Your original implementation was correct for creating the family, but this method makes the client reusable and more decoupled.
 
+## Class Diagram
+
+```mermaid
+classDiagram
+    class VehicleAbstractFactory {
+        <<interface>>
+        +getCar() Car
+        +getBike() Bike
+    }
+
+    class Car {
+        <<interface>>
+        +start()
+        +stop()
+    }
+
+    class Bike {
+        <<interface>>
+        +start()
+        +stop()
+    }
+
+    class PetrolVehicleFactory {
+        +getCar() Car
+        +getBike() Bike
+    }
+
+    class ElectricVehicleFactory {
+        +getCar() Car
+        +getBike() Bike
+    }
+
+    class PetrolCar {
+        +start()
+        +stop()
+    }
+
+    class PetrolBike {
+        +start()
+        +stop()
+    }
+
+    class ElectricCar {
+        +start()
+        +stop()
+    }
+
+    class ElectricBike {
+        +start()
+        +stop()
+    }
+
+    class VehicleShowroom {
+        +showroom(factory) $
+        +main(args) $
+    }
+
+    VehicleAbstractFactory <|.. PetrolVehicleFactory
+    VehicleAbstractFactory <|.. ElectricVehicleFactory
+
+    Car <|.. PetrolCar
+    Bike <|.. PetrolBike
+    Car <|.. ElectricCar
+    Bike <|.. ElectricBike
+
+    PetrolVehicleFactory --> PetrolCar : creates
+    PetrolVehicleFactory --> PetrolBike : creates
+    ElectricVehicleFactory --> ElectricCar : creates
+    ElectricVehicleFactory --> ElectricBike : creates
+
+    VehicleShowroom --> VehicleAbstractFactory : uses
+    VehicleShowroom --> Car : uses
+    VehicleShowroom --> Bike : uses
+```
+
+- `VehicleAbstractFactory` defines the family creation API.
+- Petrol and electric factories implement that API.
+- Each factory creates matching `Car` and `Bike` products.
+- `VehicleShowroom` depends on interfaces, not concrete products.
+
 ## Flow Diagram
 
 ```text
