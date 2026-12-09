@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/inheritance" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/polymorphism" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/solid" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/design_pattern" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
